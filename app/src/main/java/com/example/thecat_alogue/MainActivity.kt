@@ -92,6 +92,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // --- Accelerometer Shake Detector ---
         initShakeDetector()
 
+        // --- Popular Breed Chips ---
+        setupPopularBreedChips()
+
         // --- RecyclerView & Adapter ---
         adapter = CatAdapter(
             catClickListener = { cat -> showCatPreviewDialog(cat) },
@@ -402,13 +405,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             .load(cat.url)
             .into(dialogBinding.previewCatImage)
 
-        setupPinchToZoom(dialogBinding.previewCatImage)
-
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.cat_detail_title)
             .setView(dialogBinding.root)
             .setNegativeButton(R.string.close) { d, _ -> d.dismiss() }
             .create()
+
+        setupPinchToZoomAndGestures(dialogBinding.previewCatImage, dialog)
 
         dialogBinding.btnPreviewDownload.setOnClickListener {
             CatUtils.downloadImage(this, cat.url, cat.id)
@@ -426,8 +429,23 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         dialog.show()
     }
 
-    private fun setupPinchToZoom(imageView: ImageView) {
+    private fun setupPinchToZoomAndGestures(imageView: ImageView, dialog: androidx.appcompat.app.AlertDialog) {
         var scaleFactor = 1.0f
+        var lastTouchX = 0f
+        var lastTouchY = 0f
+        var startY = 0f
+
+        val gestureDetector = android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onDoubleTap(e: android.view.MotionEvent): Boolean {
+                scaleFactor = if (scaleFactor > 1.0f) 1.0f else 2.5f
+                imageView.scaleX = scaleFactor
+                imageView.scaleY = scaleFactor
+                imageView.translationX = 0f
+                imageView.translationY = 0f
+                return true
+            }
+        })
+
         val scaleDetector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
             override fun onScale(detector: ScaleGestureDetector): Boolean {
                 scaleFactor *= detector.scaleFactor
@@ -439,8 +457,49 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         })
 
         imageView.setOnTouchListener { _, event ->
+            gestureDetector.onTouchEvent(event)
             scaleDetector.onTouchEvent(event)
+
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    lastTouchX = event.rawX
+                    lastTouchY = event.rawY
+                    startY = event.rawY
+                }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    if (scaleFactor > 1.0f) {
+                        val dx = event.rawX - lastTouchX
+                        val dy = event.rawY - lastTouchY
+                        imageView.translationX += dx
+                        imageView.translationY += dy
+                        lastTouchX = event.rawX
+                        lastTouchY = event.rawY
+                    } else {
+                        val diffY = event.rawY - startY
+                        if (diffY > 250f) {
+                            dialog.dismiss()
+                        }
+                    }
+                }
+            }
             true
+        }
+    }
+
+    private fun setupPopularBreedChips() {
+        val breedMap = mapOf(
+            R.id.chipBengal to "beng",
+            R.id.chipSiamese to "siam",
+            R.id.chipMaineCoon to "mcoo",
+            R.id.chipPersian to "pers",
+            R.id.chipSphynx to "sphy"
+        )
+
+        binding.popularBreedChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            val breedId = breedMap[checkedId] ?: return@setOnCheckedStateChangeListener
+            viewModel.currentBreedId = breedId
+            viewModel.loadCats(isPagination = false)
         }
     }
 

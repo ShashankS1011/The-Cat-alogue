@@ -38,6 +38,14 @@ object CatUtils {
     }
 
     @JvmStatic
+    fun copyToClipboard(context: Context, text: String, label: String = "Cat Image Link") {
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        val clip = android.content.ClipData.newPlainText(label, text)
+        clipboard?.setPrimaryClip(clip)
+        Toast.makeText(context, "Link copied to clipboard!", Toast.LENGTH_SHORT).show()
+    }
+
+    @JvmStatic
     fun shareImageWithFileProvider(context: Context, url: String?) {
         if (url.isNullOrEmpty()) {
             Toast.makeText(context, "Invalid cat image URL", Toast.LENGTH_SHORT).show()

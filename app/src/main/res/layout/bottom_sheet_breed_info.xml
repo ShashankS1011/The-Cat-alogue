@@ -47,6 +47,14 @@
         android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
         android:textColor="?attr/colorOnSurface" />
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/breedGalleryRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnWiki"
         style="@style/Widget.Material3.Button.OutlinedButton"
