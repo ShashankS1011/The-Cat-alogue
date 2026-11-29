@@ -30,9 +30,11 @@ jobs:
       run: chmod +x gradlew
 
     - name: Create local.properties
+      env:
+        CAT_API_KEY: ${{ secrets.THE_CAT_API_KEY }}
       run: |
         echo "sdk.dir=$ANDROID_HOME" > local.properties
-        echo "THE_CAT_API_KEY=live_pAAbxB0S79QEhi9f122NsmHhuo7PgncwMptCEPDi9yTdubmufGFTitiXsKlrQbik" >> local.properties
+        echo "THE_CAT_API_KEY=$CAT_API_KEY" >> local.properties
 
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest

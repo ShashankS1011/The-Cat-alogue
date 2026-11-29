@@ -121,7 +121,7 @@ git clone https://github.com/ShashankS1011/The-Cat-alogue.git
 cd The-Cat-alogue
 
 # 2. Configure local.properties
-echo "THE_CAT_API_KEY=live_pAAbxB0S79QEhi9f122NsmHhuo7PgncwMptCEPDi9yTdubmufGFTitiXsKlrQbik" >> local.properties
+echo "THE_CAT_API_KEY=YOUR_CAT_API_KEY" >> local.properties
 
 # 3. Build & test
 ./gradlew assembleRelease testDebugUnitTest
