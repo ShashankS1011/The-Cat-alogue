@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.mock
 
 class CatDataModelTest {
 
@@ -69,5 +70,19 @@ class CatDataModelTest {
         val bookmark = BookmarkEntity("b1", "https://cat.com/b1.jpg", "My Kittens")
         assertEquals("b1", bookmark.id)
         assertEquals("My Kittens", bookmark.collectionName)
+    }
+
+    @Test
+    fun testExportAndImportBookmarks() {
+        val bookmarks = listOf(
+            BookmarkEntity("b101", "https://cat.com/b101.jpg", "My Kittens")
+        )
+        val json = CatUtils.exportBookmarksToJson(
+            mock(android.content.Context::class.java),
+            bookmarks
+        )
+        val imported = CatUtils.importBookmarksFromJson(json)
+        assertEquals(1, imported.size)
+        assertEquals("b101", imported[0].id)
     }
 }

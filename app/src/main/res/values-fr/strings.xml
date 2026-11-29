@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">The Cat-alogue</string>
+    <string name="nav_random_cats">Chats Aléatoires</string>
+    <string name="nav_search_breeds">Rechercher des Races</string>
+    <string name="nav_my_bookmarks">Mes Favoris</string>
+    <string name="nav_share_app">Partager l\'application</string>
+    <string name="nav_about_dev">À propos du Développeur</string>
+    <string name="select_breed">Sélectionner une Race :</string>
+    <string name="download">Télécharger</string>
+    <string name="share_via">Partager via</string>
+    <string name="retry">Réessayer</string>
+    <string name="empty_state_title">Aucun chat trouvé</string>
+</resources>

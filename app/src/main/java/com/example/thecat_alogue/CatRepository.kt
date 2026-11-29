@@ -30,9 +30,9 @@ class CatRepository private constructor() {
         return BuildConfig.CAT_API_KEY
     }
 
-    suspend fun getCats(breedId: String?, limit: Int): Result<List<CatImage>> = withContext(Dispatchers.IO) {
+    suspend fun getCats(breedId: String?, limit: Int, mimeTypes: String? = null): Result<List<CatImage>> = withContext(Dispatchers.IO) {
         try {
-            val remoteCats = apiService.getCats(getApiKey(), limit, breedId)
+            val remoteCats = apiService.getCats(getApiKey(), limit, breedId, mimeTypes)
             // Cache loaded cats into Room DB for offline viewing
             val cachedEntities = remoteCats.mapNotNull { CachedCatEntity.fromDomainModel(it, breedId) }
             if (cachedEntities.isNotEmpty()) {

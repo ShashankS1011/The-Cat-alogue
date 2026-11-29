@@ -11,7 +11,8 @@ interface CatApiService {
     suspend fun getCats(
         @Header("x-api-key") apiKey: String,
         @Query("limit") limit: Int,
-        @Query("breed_ids") breedId: String? = null
+        @Query("breed_ids") breedId: String? = null,
+        @Query("mime_types") mimeTypes: String? = null
     ): List<CatImage>
 
     // 2. Get List of ALL Breeds

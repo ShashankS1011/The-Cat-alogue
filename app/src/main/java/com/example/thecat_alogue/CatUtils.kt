@@ -46,6 +46,17 @@ object CatUtils {
     }
 
     @JvmStatic
+    fun exportBookmarksToJson(context: Context, bookmarks: List<BookmarkEntity>): String {
+        return com.google.gson.Gson().toJson(bookmarks)
+    }
+
+    @JvmStatic
+    fun importBookmarksFromJson(json: String): List<BookmarkEntity> {
+        val type = object : com.google.gson.reflect.TypeToken<List<BookmarkEntity>>() {}.type
+        return com.google.gson.Gson().fromJson(json, type) ?: emptyList()
+    }
+
+    @JvmStatic
     fun shareImageWithFileProvider(context: Context, url: String?) {
         if (url.isNullOrEmpty()) {
             Toast.makeText(context, "Invalid cat image URL", Toast.LENGTH_SHORT).show()

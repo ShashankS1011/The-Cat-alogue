@@ -36,6 +36,7 @@ class CatViewModel(application: Application) : AndroidViewModel(application) {
     val isOffline: StateFlow<Boolean> = _isOffline.asStateFlow()
 
     var currentBreedId: String? = null
+    var selectedMimeType: String? = null
     private var isLoading = false
     private var currentCatList = mutableListOf<CatImage>()
 
@@ -53,7 +54,7 @@ class CatViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         viewModelScope.launch {
-            val result = repository.getCats(currentBreedId, 50)
+            val result = repository.getCats(currentBreedId, 50, selectedMimeType)
             isLoading = false
             result.fold(
                 onSuccess = { newCats ->
